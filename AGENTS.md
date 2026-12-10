@@ -4,24 +4,19 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-Download X/Twitter Videos Free. No login. No app install. Just paste the tweet URL. Extract all available qualities from Twitter - typically 1080p, 720p, 480p, and 360p. You choose which one to download.
+An X/Twitter video downloader that runs as a Cloudflare Pages app: a static page plus three Pages Functions that extract every MP4 variant of a public post. See `README.md`.
 
 - Homepage: https://xactions.app/video
 - Source: https://github.com/nirholas/download-x-twitter-videos
-- Primary language: JavaScript
 - License: Apache License 2.0 (see the LICENSE file)
 
 ## Repository layout
 
-- `functions/`
-- `public/`
-- `src/`
-- `tests/`
-- `README.md`
-- `LICENSE`
-- `package.json`
-
-Tests live in `tests/`. Add or update a test next to the code you change.
+- `public/index.html`: the page (works without JavaScript through a form POST). `public/_redirects` serves it at `/video`.
+- `functions/api/video/extract.js`, `download.js`, `extract-form.js`: the three endpoints.
+- `src/edgeExtractor.js`: the extraction lanes (syndication, fxtwitter, optional guest-token GraphQL) and URL validation. Plain `fetch`, no Node built-ins.
+- `src/edgeHttp.js`: CORS and JSON helpers.
+- `tests/`: vitest suites. `plugins/x-video-downloader/` and `.claude-plugin/`: the Claude Code plugin.
 
 ## Setup
 
@@ -29,14 +24,23 @@ Tests live in `tests/`. Add or update a test next to the code you change.
 npm install
 ```
 
+Node `^22.20.0 || >=24.5.0` (see `engines`).
+
 ## Commands
 
 | Task | Command |
 |---|---|
-| dev | `npm run dev` |
+| dev (port 8788) | `npm run dev` |
 | test | `npm test` |
+| deploy | `npm run deploy` (Cloudflare Pages) |
 
-Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+Run the tests before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+
+## Rules specific to this repo
+
+- `/api/video/download` must stay restricted to `ALLOWED_MEDIA_HOSTS` over HTTPS. Never turn it into a general proxy.
+- Redirect targets built from request data (the Referer path in `extract-form.js`) must stay same-origin paths.
+- `TWITTER_BEARER_TOKEN` is an optional secret read from the environment. Never commit it.
 
 ## Conventions
 

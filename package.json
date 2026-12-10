@@ -1,7 +1,23 @@
 {
   "name": "download-x-twitter-videos",
   "version": "1.0.0",
-  "description": "Free X/Twitter video downloader that runs entirely at the edge on Cloudflare Pages. Powers https://xactions.app/video.",
+  "description": "Open-source X/Twitter video downloader on Cloudflare Pages: paste a post URL, get every MP4 quality, no login. Live at xactions.app/video, with a JSON API and a Claude Code plugin.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/download-x-twitter-videos.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/download-x-twitter-videos/issues"
+  },
+  "keywords": [
+    "twitter",
+    "x",
+    "video-downloader",
+    "mp4",
+    "cloudflare-pages",
+    "cloudflare-pages-functions",
+    "edge"
+  ],
   "type": "module",
   "private": true,
   "license": "Apache-2.0",

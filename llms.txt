@@ -1,12 +1,13 @@
 # download-x-twitter-videos
 
-> Download X/Twitter Videos Free. No login. No app install. Just paste the tweet URL. Extract all available qualities from Twitter: typically 1080p, 720p, 480p, and 360p. You choose which one to download.
+> Open-source X/Twitter video downloader on Cloudflare Pages: paste a post URL, get every MP4 quality, no login. Live at xactions.app/video, with a JSON API and a Claude Code plugin.
 
 download-x-twitter-videos is an open-source repository by nirholas, part of the three.ws ecosystem.
 
 ## Docs
 
 - [README](https://github.com/nirholas/download-x-twitter-videos/blob/HEAD/README.md): install, usage and reference
+- [FAQ](https://github.com/nirholas/download-x-twitter-videos/blob/HEAD/README.md#faq)
 - [How it works](https://github.com/nirholas/download-x-twitter-videos/blob/HEAD/README.md#how-it-works)
 - [Run locally](https://github.com/nirholas/download-x-twitter-videos/blob/HEAD/README.md#run-locally)
 - [Deploy](https://github.com/nirholas/download-x-twitter-videos/blob/HEAD/README.md#deploy)
