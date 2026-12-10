@@ -33,4 +33,11 @@ describe('POST /api/video/extract-form', () => {
     const res = await post('not a url', 'https://evil.example/phish');
     expect(res.headers.get('location')).toBe('/?error=invalid');
   });
+
+  it('never sends the browser to another host through a protocol-relative path', async () => {
+    const res = await post('not a url', 'https://xactions.app//evil.example/phish');
+    const location = res.headers.get('location');
+    expect(location.startsWith('//')).toBe(false);
+    expect(location).toBe('/?error=invalid');
+  });
 });

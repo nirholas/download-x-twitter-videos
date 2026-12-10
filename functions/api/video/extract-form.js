@@ -22,6 +22,7 @@ function redirect(location) {
 
 /**
  * The page path to send errors back to: the same-origin Referer's path, or `/`.
+ * Only a plain absolute path is returned, never a protocol-relative one.
  * @param {Request} request
  * @returns {string}
  */
@@ -30,7 +31,9 @@ function pagePath(request) {
   if (!referer) return '/';
   try {
     const from = new URL(referer);
-    return from.origin === new URL(request.url).origin ? from.pathname : '/';
+    if (from.origin !== new URL(request.url).origin) return '/';
+    // A path beginning with // or /\ is read by browsers as another host.
+    return /^\/[^/\\]/.test(from.pathname) || from.pathname === '/' ? from.pathname : '/';
   } catch {
     return '/';
   }
