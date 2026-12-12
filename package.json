@@ -30,7 +30,7 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "vitest": "^4.1.12",
+    "vitest": "^5.1.2",
     "wrangler": "^4.172.1"
   },
   "engines": {
